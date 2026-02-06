@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="Dorm.mapper.DormitoryAdminMapper">
+    <!--默认查询：所有记录-->
+    <select id="list" resultType="DormitoryAdmin">
+        select * from dormitory_admin
+    </select>
+    <!--根据账号模糊查询，下同-->
+    <select id="searchByUsername" resultType="DormitoryAdmin">
+        select * from dormitory_admin where username like concat('%',#{value},'%')
+    </select>
+
+    <select id="searchByName" resultType="DormitoryAdmin">
+        select * from dormitory_admin where name like concat('%',#{value},'%')
+    </select>
+
+    <select id="searchByTelephone" resultType="DormitoryAdmin">
+        select * from dormitory_admin where telephone like concat('%',#{value},'%')
+    </select>
+    <!--保存-->
+    <insert id="add">
+        insert into dormitory_admin(username,password,name,gender,telephone) values(#{username},#{password},#{name},#{gender},#{telephone})
+    </insert>
+
+    <delete id="delete">
+        delete from dormitory_admin where id = #{id}
+    </delete>
+
+    <update id="update">
+        update dormitory_admin set username = #{username},password = #{password},name = #{name},gender = #{gender},telephone = #{telephone} where id = #{id}
+    </update>
+
+    <!--根据登陆时的宿管用户名进行查询，用以检测账号是否存在-->
+    <select id="findByUserName" resultType="DormitoryAdmin">
+        select * from dormitory_admin where username = #{username}
+    </select>
+
+</mapper>

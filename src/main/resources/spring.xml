@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+      http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd">
+
+    <!-- 加载数据源信息外部文件 -->
+    <context:property-placeholder location="classpath:datasource.properties"></context:property-placeholder>
+    <!--配置Mybatis数据源，并整合-->
+    <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource">
+        <property name="driverClass" value="${driverName}"/>
+        <property name="jdbcUrl" value="${url}"/>
+        <property name="user" value="${user}"/>
+        <property name="password" value="${password}"/>
+        <!--设置连接池信息-->
+        <property name="initialPoolSize" value="5"></property>
+        <property name="maxPoolSize" value="20"></property>
+        <property name="maxAdministrativeTaskTime" value="2"></property>
+        <property name="acquireIncrement" value="5"></property>
+    </bean>
+
+    <!--配置Mybatis SqlSessionFactory-->
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+        <property name="dataSource" ref="dataSource"></property>
+        <!--使用Mapper代理，扫描指定位置的所有代理配置文件-->
+        <property name="mapperLocations" value="classpath:Dorm/mapper/*.xml"></property>
+        <!--配置Mybatis的核心配置文件地址-->
+        <property name="configLocation" value="classpath:mybatis-config.xml"></property>
+    </bean>
+
+    <!--扫描自定义的Mapper接口-->
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <!--路径为Dorm包下的mapper文件夹-->
+        <property name="basePackage" value="Dorm.mapper"></property>
+    </bean>
+</beans>

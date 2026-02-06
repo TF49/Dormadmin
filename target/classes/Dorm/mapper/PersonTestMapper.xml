@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+    namespace:名称空间
+    使用Mapper代理开发，则需要使用其接口的全限定名称（包路径+接口名）
+-->
+<mapper namespace="Dorm.mapper.PersonTestMapper">
+    <!--
+    id为下方sql语句的别名，resultType为执行sql语句后返回包装成resultType中定义的类的对象
+    mybatis-config.xml中已经通过package指定了实体包名，所以resultType中仅需要配置实体类名即可
+    -->
+    <select id="selectAll" resultType="Dorm.entity.PersonTest">
+        select * from person;
+    </select>
+    <!-- 新增用户 -->
+    <insert id="insert" parameterType="Dorm.entity.PersonTest">
+        insert into person(name, password) values(#{name}, #{password})
+    </insert>
+
+    <!-- 根据ID删除用户 -->
+    <delete id="deleteById" parameterType="int">
+        delete from person where id = #{id}
+    </delete>
+
+    <!-- 更新单个用户ID -->
+    <update id="updateId">
+        UPDATE person SET id = #{newId} WHERE id = #{oldId}
+    </update>
+
+</mapper>

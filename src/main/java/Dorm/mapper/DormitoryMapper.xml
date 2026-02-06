@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="Dorm.mapper.DormitoryMapper">
+
+    <!--查询床位可用的宿舍-->
+    <select id="availableList" resultType="Dormitory">
+        select id,name from dormitory where available > 0
+    </select>
+
+    <!--入住一个同学，减少一个床位-->
+    <update id="subAvailable">
+        update dormitory set available = available - 1 where id = #{id}
+    </update>
+
+    <!--退宿一个同学，增加一个床位-->
+    <update id="addAvailable">
+        update dormitory set available = available + 1 where id = #{id}
+    </update>
+
+    <!--根据楼宇id查找该楼下的所有宿舍的id，返回类型只需要int类型的List集合即可-->
+    <select id="findDormitoryIdByBuildingId" resultType="java.lang.Integer">
+        select id from dormitory where building_id = #{buildingId}
+    </select>
+
+    <!--查找床位数大于0的寝室，一个即可-->
+    <select id="findAvailableDormitoryId" resultType="java.lang.Integer">
+        select id from dormitory where available > 0 limit 0,1
+    </select>
+
+    <!--根据宿舍id删除宿舍-->
+    <delete id="delete">
+        delete from dormitory where id = #{id}
+    </delete>
+
+    <!--查询所有宿舍-->
+    <select id="list" resultType="Dormitory">
+        select d.id,b.name buildingName,d.name name,d.type,d.available,d.telephone
+        from dormitory d,building b where d.building_id = b.id
+    </select>
+
+    <!--根据宿舍名称查询-->
+    <select id="searchByName" resultType="Dormitory">
+        select d.id,b.name buildingName,d.name name,d.type,d.available,d.telephone
+        from dormitory d,building b
+        where d.building_id = b.id and d.name like concat('%',#{value},'%')
+    </select>
+
+    <!--根据宿舍电话查询-->
+    <select id="searchByTelephone" resultType="Dormitory">
+        select d.id,b.name buildingName,d.name name,d.type,d.available,d.telephone
+        from dormitory d,building b
+        where d.building_id = b.id and d.telephone like concat('%',#{value},'%')
+    </select>
+
+    <!--添加宿舍-->
+    <insert id="add">
+        insert into dormitory(building_id,name,type,available,telephone)
+        values(#{buildingId},#{name},#{type},#{type},#{telephone})
+    </insert>
+
+    <!--修改宿舍-->
+    <update id="update">
+        update dormitory set name = #{name},telephone = #{telephone} where id = #{id}
+    </update>
+
+    <!--根据楼宇id查询寝室-->
+    <select id="findByBuildingId" resultType="Dormitory">
+        select id,name from dormitory where building_id = #{buildingId}
+    </select>
+</mapper>

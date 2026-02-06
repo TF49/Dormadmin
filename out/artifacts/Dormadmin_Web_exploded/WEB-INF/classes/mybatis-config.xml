@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <settings>
+        <!--配置Mybatis标准日志输出，以方便调试程序-->
+        <setting name="logImpl" value="STDOUT_LOGGING"/>
+    </settings>
+
+    <typeAliases>
+        <!--指定实体包名，Mybatis会在该包下搜索需要的JavaBean-->
+        <package name="Dorm.entity"/>
+    </typeAliases>
+
+</configuration>

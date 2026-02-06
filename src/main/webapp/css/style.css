@@ -1,0 +1,90 @@
+body
+{
+    background: url("../images/login_bg.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card
+{
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: none;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.card-header
+{
+    border-radius: 15px 15px 0 0 !important;
+    background: linear-gradient(to right, #4b6cb7, #182848);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.form-group
+{
+    margin-bottom: 15px;
+}
+
+.form-control
+{
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.btn-login
+{
+    background: linear-gradient(to right, #00b09b, #96c93d);
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-reset
+{
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.error-message
+{
+    color: red;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.radio-inline
+{
+    margin-right: 15px;
+}
+
+.login-form
+{
+    padding: 20px;
+}
+
+.form{background: rgba(255,255,255,0.7);width:400px;margin:120px auto;}
+
+/*阴影*/
+
+.fa{display: inline-block;top: 27px;left: 6px;position: relative;color: #ccc;}
+input[type="text"],input[type="password"]{padding-left:26px;}
+.checkbox{padding-left:21px;}
